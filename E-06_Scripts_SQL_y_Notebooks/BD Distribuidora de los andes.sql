@@ -1,25 +1,3 @@
-/* ============================================================
-   PROYECTO DE BASE DE DATOS
-   EMPRESA: DISTRIBUIDORA LOS ANDES S.A.C.
-   MOTOR: MICROSOFT SQL SERVER
-
-   CANTIDAD DE REGISTROS:
-
-   CATEGORIA        = 15
-   PROVEEDOR        = 30
-   PRODUCTO         = 200
-   CLIENTE          = 200
-   EMPLEADO         = 20
-   PEDIDO           = 1000
-   DETALLE_PEDIDO   = 2500
-   PAGO             = 1000
-   ============================================================ */
-
-
-/* ============================================================
-   1. ELIMINAR BASE DE DATOS SI YA EXISTE
-   ============================================================ */
-
 USE master;
 GO
 
@@ -32,22 +10,11 @@ BEGIN
 END
 GO
 
-
-/* ============================================================
-   2. CREAR BASE DE DATOS
-   ============================================================ */
-
 CREATE DATABASE DistribuidoraLosAndes;
 GO
 
 USE DistribuidoraLosAndes;
 GO
-
-
-/* ============================================================
-   3. TABLA CATEGORIA
-   ============================================================ */
-
 CREATE TABLE CATEGORIA
 (
     IdCategoria INT IDENTITY(1,1) NOT NULL,
@@ -61,11 +28,6 @@ CREATE TABLE CATEGORIA
         UNIQUE (NombreCategoria)
 );
 GO
-
-
-/* ============================================================
-   4. TABLA PROVEEDOR
-   ============================================================ */
 
 CREATE TABLE PROVEEDOR
 (
@@ -83,11 +45,6 @@ CREATE TABLE PROVEEDOR
         UNIQUE (RUC)
 );
 GO
-
-
-/* ============================================================
-   5. TABLA PRODUCTO
-   ============================================================ */
 
 CREATE TABLE PRODUCTO
 (
@@ -117,11 +74,6 @@ CREATE TABLE PRODUCTO
 );
 GO
 
-
-/* ============================================================
-   6. TABLA CLIENTE
-   ============================================================ */
-
 CREATE TABLE CLIENTE
 (
     IdCliente INT IDENTITY(1,1) NOT NULL,
@@ -139,11 +91,6 @@ CREATE TABLE CLIENTE
         UNIQUE (DNI)
 );
 GO
-
-
-/* ============================================================
-   7. TABLA EMPLEADO
-   ============================================================ */
 
 CREATE TABLE EMPLEADO
 (
@@ -165,11 +112,6 @@ CREATE TABLE EMPLEADO
         CHECK (Sueldo > 0)
 );
 GO
-
-
-/* ============================================================
-   8. TABLA PEDIDO
-   ============================================================ */
 
 CREATE TABLE PEDIDO
 (
@@ -194,11 +136,6 @@ CREATE TABLE PEDIDO
         CHECK (Estado IN ('Completado','Pendiente','Cancelado'))
 );
 GO
-
-
-/* ============================================================
-   9. TABLA DETALLE_PEDIDO
-   ============================================================ */
 
 CREATE TABLE DETALLE_PEDIDO
 (
@@ -225,11 +162,6 @@ CREATE TABLE DETALLE_PEDIDO
         CHECK (PrecioUnitario > 0)
 );
 GO
-
-
-/* ============================================================
-   10. TABLA PAGO
-   ============================================================ */
 
 CREATE TABLE PAGO
 (
@@ -258,12 +190,6 @@ CREATE TABLE PAGO
 );
 GO
 
-
-/* ============================================================
-   11. INSERTAR CATEGORIAS
-   EXACTAMENTE 15
-   ============================================================ */
-
 INSERT INTO CATEGORIA
 (
     NombreCategoria,
@@ -286,12 +212,6 @@ VALUES
 ('Papeleria','Articulos escolares y de oficina'),
 ('Hogar','Articulos para el hogar');
 GO
-
-
-/* ============================================================
-   12. INSERTAR PROVEEDORES
-   EXACTAMENTE 30
-   ============================================================ */
 
 INSERT INTO PROVEEDOR
 (
@@ -333,12 +253,6 @@ VALUES
 ('Comercial Metropolitana SAC','20100000029','987654329','ventas29@empresa.com','Av. Metropolitana 920, Lima'),
 ('Corporacion Los Andes SAC','20100000030','987654330','ventas30@empresa.com','Av. Aviacion 870, Lima');
 GO
-
-
-/* ============================================================
-   13. INSERTAR CLIENTES
-   EXACTAMENTE 200
-   ============================================================ */
 
 ;WITH Numeros AS
 (
@@ -424,12 +338,6 @@ SELECT
 FROM Numeros;
 GO
 
-
-/* ============================================================
-   14. INSERTAR EMPLEADOS
-   EXACTAMENTE 20
-   ============================================================ */
-
 INSERT INTO EMPLEADO
 (
     Nombre,
@@ -461,12 +369,6 @@ VALUES
 ('Ana','Vega','60000019','Almacenero',1850,'2022-07-12'),
 ('Gabriela','Mendoza','60000020','Supervisora',2800,'2017-01-10');
 GO
-
-
-/* ============================================================
-   15. INSERTAR PRODUCTOS
-   EXACTAMENTE 200
-   ============================================================ */
 
 ;WITH Numeros AS
 (
@@ -545,12 +447,6 @@ SELECT
 FROM Numeros;
 GO
 
-
-/* ============================================================
-   16. INSERTAR PEDIDOS
-   EXACTAMENTE 1000
-   ============================================================ */
-
 ;WITH Numeros AS
 (
     SELECT TOP (1000)
@@ -583,26 +479,8 @@ SELECT
 FROM Numeros;
 GO
 
-
-/* ============================================================
-   17. INSERTAR DETALLES
-   EXACTAMENTE 2500
-
-   PEDIDOS 1 - 500:
-       2 productos cada uno
-       500 x 2 = 1000
-
-   PEDIDOS 501 - 1000:
-       3 productos cada uno
-       500 x 3 = 1500
-
-   TOTAL:
-       1000 + 1500 = 2500
-   ============================================================ */
-
 ;WITH Detalles AS
 (
-    /* Producto 1 */
     SELECT
         P.IdPedido,
         ((P.IdPedido - 1) % 200) + 1 AS IdProducto
@@ -610,7 +488,6 @@ GO
 
     UNION ALL
 
-    /* Producto 2 */
     SELECT
         P.IdPedido,
         ((P.IdPedido + 49) % 200) + 1
@@ -618,7 +495,6 @@ GO
 
     UNION ALL
 
-    /* Producto 3 solamente para los pedidos 501-1000 */
     SELECT
         P.IdPedido,
         ((P.IdPedido + 99) % 200) + 1
@@ -647,15 +523,6 @@ FROM Detalles D
 INNER JOIN PRODUCTO PR
     ON D.IdProducto = PR.IdProducto;
 GO
-
-
-/* ============================================================
-   18. INSERTAR PAGOS
-   EXACTAMENTE 1000
-
-   El monto se calcula automáticamente:
-   Cantidad x PrecioUnitario
-   ============================================================ */
 
 INSERT INTO PAGO
 (
@@ -692,11 +559,6 @@ GROUP BY
     P.IdPedido,
     P.FechaPedido;
 GO
-
-
-/* ============================================================
-   19. VERIFICAR CANTIDAD DE REGISTROS
-   ============================================================ */
 
 SELECT
     'CATEGORIA' AS Tabla,
@@ -753,11 +615,6 @@ SELECT
 FROM PAGO;
 GO
 
-
-/* ============================================================
-   20. VERIFICAR QUE NO EXISTAN DETALLES DUPLICADOS
-   ============================================================ */
-
 SELECT
     IdPedido,
     IdProducto,
@@ -769,11 +626,6 @@ GROUP BY
 HAVING COUNT(*) > 1;
 GO
 
-
-/* ============================================================
-   21. VERIFICAR PEDIDOS SIN DETALLES
-   ============================================================ */
-
 SELECT
     P.IdPedido
 FROM PEDIDO P
@@ -782,11 +634,6 @@ LEFT JOIN DETALLE_PEDIDO D
 WHERE D.IdPedido IS NULL;
 GO
 
-
-/* ============================================================
-   22. VERIFICAR PEDIDOS SIN PAGO
-   ============================================================ */
-
 SELECT
     P.IdPedido
 FROM PEDIDO P
@@ -794,11 +641,6 @@ LEFT JOIN PAGO PA
     ON P.IdPedido = PA.IdPedido
 WHERE PA.IdPedido IS NULL;
 GO
-
-
-/* ============================================================
-   23. VERIFICAR QUE EL PAGO COINCIDA CON EL TOTAL DEL PEDIDO
-   ============================================================ */
 
 SELECT
     P.IdPedido,
@@ -830,11 +672,6 @@ HAVING
         AS DECIMAL(10,2)
     ) <> PA.Monto;
 GO
-
-
-/* ============================================================
-   24. MOSTRAR PEDIDOS CON INFORMACIÓN COMPLETA
-   ============================================================ */
 
 SELECT TOP 20
 
@@ -885,8 +722,3 @@ GROUP BY
 
 ORDER BY P.IdPedido;
 GO
-
-
-/* ============================================================
-   FIN DEL SCRIPT
-   ============================================================ */
