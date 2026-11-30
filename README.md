@@ -36,63 +36,101 @@ El desarrollo comprende el modelado de datos, procesos ETL, control de calidad, 
 | **E-17** | `E-17 Experimentos/` | Experimentos individuales detallados por cada integrante del equipo. |
 
 ---
+## ⚙️ Guía de ejecución del proyecto
 
 A continuación, se presentan los pasos para reproducir las soluciones implementadas.
-Preparación de los archivos:
-Ingresar al repositorio de GitHub.
-Identificar las carpetas de evidencias y los archivos necesarios para la ejecución.
-Revisar los scripts SQL y notebooks ubicados en E-06_Scripts_SQL_y_Notebooks/.
-Ejecución de la solución BI:
-Herramientas utilizadas: SQL Server y Power BI.
-Paso 1. Preparar los datos originales
-Ingresar a la carpeta E-01_Dataset_Original/.
-Identificar los archivos planos originales:stg_venta.txt,stg_empleado.txt,stg_proveedor.txt
-Colocar los archivos en la ruta C:\txt\, de acuerdo con la configuración de los scripts.
-Paso 2. Ejecutar los scripts SQL
-Abrir SQL Server Management Studio (SSMS).
-Conectarse al servidor SQL Server.
-Ingresar a la carpeta E-06_Scripts_SQL_y_Notebooks/.
-Ejecutar los scripts SQL en el orden establecido para crear y cargar las estructuras de la solución.
-Verificar los registros de ejecución en la tabla etl_log.
-Paso 3. Verificar la carga de información
-Comprobar que el proceso ETL haya realizado correctamente la carga de: 2 500 filas.
-Importe total de ventas: S/ 105,595.75.
-Paso 4. Visualizar los dashboards
-Ingresar a E-07_Resultados_BI/.
-Abrir los archivos de Power BI (.pbix).
-Seleccionar la opción Actualizar para cargar la información disponible desde el Data Mart.
-Revisar los indicadores y dashboards desarrollados.
-Ejecución de la solución Big Data :
-Herramientas utilizadas: Databricks.
-Paso 1. Preparar el dataset
-Ingresar a E-03_Datos_Sinteticos_BigData/.
-Ubicar el archivo productos.csv.
-Este archivo contiene el conjunto de datos ampliado de 50 000 registros utilizado para los experimentos de Big Data.
-Paso 2. Cargar los datos en Databricks
-Ingresar al entorno de Databricks.
-Crear o utilizar el espacio de trabajo correspondiente al proyecto.
-Cargar el archivo productos.csv en el volumen de almacenamiento configurado.
-Verificar que el archivo se encuentre disponible para su lectura.
-Paso 3. Ejecutar los notebooks
-Ingresar a E-06_Scripts_SQL_y_Notebooks/.
-Ejecutar las celdas en el orden establecido.
-Revisar los procesos de lectura, transformación y procesamiento de los datos.
-Paso 4. Verificar los resultados
-Comprobar la cantidad de registros procesados.
-Revisar los resultados de las consultas y operaciones realizadas.
-Verificar la información almacenada en Delta Lake.
-Consultar las evidencias de ejecución en E-08_Resultados_BigData/.
-Revisión de experimentos y comparación
+
+### 📥 Preparación de los archivos
+
+1. Ingresar al repositorio de GitHub.
+2. Identificar las carpetas de evidencias y los archivos necesarios para la ejecución.
+3. Revisar los scripts SQL y notebooks ubicados en `E-06_Scripts_SQL_y_Notebooks/`.
+
+---
+
+### 🗄️  Ejecución de la solución BI
+
+**Herramientas utilizadas:** SQL Server y Power BI.
+
+#### Paso 1. Preparar los datos originales
+
+1. Ingresar a la carpeta `E-01_Dataset_Original/`.
+2. Identificar los archivos planos originales:
+   - `stg_venta.txt`
+   - `stg_empleado.txt`
+   - `stg_proveedor.txt`
+3. Colocar los archivos en la ruta `C:\txt\`, de acuerdo con la configuración de los scripts.
+
+#### Paso 2. Ejecutar los scripts SQL
+
+1. Abrir SQL Server Management Studio (SSMS).
+2. Conectarse al servidor SQL Server.
+3. Ingresar a la carpeta `E-06_Scripts_SQL_y_Notebooks/`.
+4. Ejecutar los scripts SQL en el orden establecido para crear y cargar las estructuras de la solución.
+5. Verificar los registros de ejecución en la tabla `etl_log`.
+
+#### Paso 3. Verificar la carga de información
+
+Comprobar que el proceso ETL haya realizado correctamente la carga de:
+
+- **Registros cargados:** 2 500 filas.
+- **Importe total de ventas:** S/ 105,595.75.
+
+#### Paso 4. Visualizar los dashboards
+
+1. Ingresar a `E-07_Resultados_BI/`.
+2. Abrir los archivos de Power BI (`.pbix`).
+3. Seleccionar la opción **Actualizar** para cargar la información disponible desde el Data Mart.
+4. Revisar los indicadores y dashboards desarrollados.
+
+---
+
+### ⚡ Ejecución de la solución Big Data
+
+**Herramientas utilizadas:** Databricks.
+
+#### Paso 1. Preparar el dataset
+
+1. Ingresar a `E-03_Datos_Sinteticos_BigData/`.
+2. Ubicar el archivo `productos.csv`.
+3. Este archivo contiene el conjunto de datos ampliado de **50 000 registros** utilizado para los experimentos de Big Data.
+
+#### Paso 2. Cargar los datos en Databricks
+
+1. Ingresar al entorno de Databricks.
+2. Crear o utilizar el espacio de trabajo correspondiente al proyecto.
+3. Cargar el archivo `productos.csv` en el volumen de almacenamiento configurado.
+4. Verificar que el archivo se encuentre disponible para su lectura.
+
+#### Paso 3. Ejecutar los notebooks
+1. Ingresar a `E-06_Scripts_SQL_y_Notebooks/`.
+2. Ejecutar las celdas en el orden establecido.
+3. Revisar los procesos de lectura, transformación y procesamiento de los datos.
+
+#### Paso 4. Verificar los resultados
+
+1. Comprobar la cantidad de registros procesados.
+2. Revisar los resultados de las consultas y operaciones realizadas.
+3. Verificar la información almacenada en Delta Lake.
+4. Consultar las evidencias de ejecución en `E-08_Resultados_BigData/`.
+
+---
+
+### 📊  Revisión de experimentos y comparación
+
 Para revisar las pruebas realizadas durante el proyecto:
-Ingresar a E-17_Experimentos/ para consultar los experimentos individuales.
-Revisar E-09_Comparacion_Escenarios/ para visualizar la comparación entre SQL Server y Apache Spark.
-Consultar E-10_Logs_y_Capturas/ para revisar las capturas y registros de validación.
-Analizar los resultados obtenidos en cuanto a latencia, throughput y procesamiento de datos.
 
-----
-Evidencias: Las carpetas del repositorio contienen los archivos, scripts, diagramas, resultados y capturas que permiten revisar el desarrollo del proyecto.
+1. Ingresar a `E-17_Experimentos/` para consultar los experimentos individuales.
+2. Revisar `E-09_Comparacion_Escenarios/` para visualizar la comparación entre SQL Server y Apache Spark.
+3. Consultar `E-10_Logs_y_Capturas/` para revisar las capturas y registros de validación.
+4. Analizar los resultados obtenidos en cuanto a latencia, throughput y procesamiento de datos.
+
+---
+
+### 📁 Evidencias
+Las carpetas del repositorio contienen los archivos, scripts, diagramas, resultados y capturas que permiten revisar el desarrollo del proyecto.
+
 Se recomienda consultar las carpetas según el componente que se desee revisar: BI, Big Data, arquitectura, experimentos o demostraciones.
-
 
 
 
