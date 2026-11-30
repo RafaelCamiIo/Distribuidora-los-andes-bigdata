@@ -15,8 +15,8 @@ Repositorio oficial del proyecto final para el curso de **Base de Datos Avanzada
 El proyecto consiste en desarrollar una solución integrada de Inteligencia de Negocios (BI) y Big Data para Distribuidora Los Andes S.A.C.
 
 Se implementa una solución basada en SQL Server y Power BI para la gestión y análisis de información comercial. Asimismo, se utiliza Apache Spark mediante Databricks para procesar un conjunto ampliado de 50 000 registros de productos.
-
 El desarrollo comprende el modelado de datos, procesos ETL, control de calidad, construcción de un Data Mart, elaboración de dashboards y experimentos de rendimiento.
+
 ---
 ## 🗂️ Estructura Ordenada de Evidencias
 
