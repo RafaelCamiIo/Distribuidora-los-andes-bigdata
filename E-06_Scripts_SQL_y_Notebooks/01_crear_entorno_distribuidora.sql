@@ -1,10 +1,3 @@
-/* ============================================================
-   SCRIPT 1: CREAR ENTORNO DEL DATAMART
-   Distribuidora Los Andes
-   Crea la base, las dimensiones, el staging y la tabla de hechos.
-   (Los datos se cargan con el script 2: ETL)
-   ============================================================ */
-
 use master
 go
 if db_id('datamartdistribuidora') is not null
