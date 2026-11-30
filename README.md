@@ -88,6 +88,8 @@ Ingresar a E-17_Experimentos/ para consultar los experimentos individuales.
 Revisar E-09_Comparacion_Escenarios/ para visualizar la comparación entre SQL Server y Apache Spark.
 Consultar E-10_Logs_y_Capturas/ para revisar las capturas y registros de validación.
 Analizar los resultados obtenidos en cuanto a latencia, throughput y procesamiento de datos.
+
+----
 Evidencias: Las carpetas del repositorio contienen los archivos, scripts, diagramas, resultados y capturas que permiten revisar el desarrollo del proyecto.
 Se recomienda consultar las carpetas según el componente que se desee revisar: BI, Big Data, arquitectura, experimentos o demostraciones.
 
