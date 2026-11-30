@@ -1,16 +1,3 @@
-/* ============================================================
-   SCRIPT 2: ETL DEL DATAMART
-   Distribuidora Los Andes
-
-   REQUISITOS:
-   - Haber ejecutado antes el script 1 (crear entorno).
-   - La base DistribuidoraLosAndes debe existir en este servidor.
-   - Copiar los txt a la carpeta C:\txt\
-        stg_venta.txt      (separador |, con encabezado)
-        stg_empleado.txt   (separador coma, sin encabezado)
-        stg_proveedor.txt  (separador coma, sin encabezado)
-   ============================================================ */
-
 use datamartdistribuidora
 go
 
