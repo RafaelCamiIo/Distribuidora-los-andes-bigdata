@@ -15,12 +15,12 @@ Repositorio oficial del proyecto final para el curso de **Base de Datos Avanzada
 
 | Código | Carpeta | Contenido |
 | :--- | :--- | :--- |
-| **E-01** | `E-01/` | Archivos planos originales (`stg_venta.txt`, `stg_empleado.txt`, `stg_proveedor.txt`). |
-| **E-02** | `E-02/` | Dataset procesado y perfil de calidad de datos. |
+| **E-01** | `E-01_Dataset_Original/` | Archivos planos originales (`stg_venta.txt`, `stg_empleado.txt`, `stg_proveedor.txt`). |
+| **E-02** | `E-02_Dataset_Procesado_Calidad/` | Dataset procesado y perfil de calidad de datos. |
 | **E-03** | `E-03_Datos_Sinteticos_BigData/` | Dataset ampliado `productos.csv` (50,000 registros) para Big Data. |
 | **E-05** | `E-05_Diagramas_Arquitectura/` | Diagramas entidad-relación (OLTP), modelo estrella y flujo integrado. |
 | **E-06** | `E-06_Scripts_SQL_y_Notebooks/` | Scripts SQL (`.sql`) y notebooks de PySpark (`.ipynb`). |
-| **E-07** | `E-07/E-07_Resultados_BI` | Dashboards interactivos en Power BI (`.pbix`). |
+| **E-07** | `E-07_Resultados_BI/` | Dashboards interactivos en Power BI (`.pbix`). |
 | **E-08** | `E-08_Resultados_BigData/` | Resultados de ejecución en Databricks y tabla Delta Lake. |
 | **E-09** | `E-09_Comparacion_Escenarios/` | Comparativo de rendimiento entre SQL Server (BI) y Apache Spark (Big Data). |
 | **E-10** | `E-10_Logs_y_Capturas/` | Bitácora `etl_log` y capturas de validación (`T-01` a `T-09`). |
