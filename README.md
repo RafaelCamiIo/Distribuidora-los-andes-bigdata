@@ -39,10 +39,7 @@ Ejecución de la solución BI:
 Herramientas utilizadas: SQL Server y Power BI.
 Paso 1. Preparar los datos originales
 Ingresar a la carpeta E-01_Dataset_Original/.
-Identificar los archivos planos originales:
-stg_venta.txt
-stg_empleado.txt
-stg_proveedor.txt
+Identificar los archivos planos originales:stg_venta.txt,stg_empleado.txt,stg_proveedor.txt
 Colocar los archivos en la ruta C:\txt\, de acuerdo con la configuración de los scripts.
 Paso 2. Ejecutar los scripts SQL
 Abrir SQL Server Management Studio (SSMS).
@@ -84,6 +81,8 @@ Ingresar a E-17_Experimentos/ para consultar los experimentos individuales.
 Revisar E-09_Comparacion_Escenarios/ para visualizar la comparación entre SQL Server y Apache Spark.
 Consultar E-10_Logs_y_Capturas/ para revisar las capturas y registros de validación.
 Analizar los resultados obtenidos en cuanto a latencia, throughput y procesamiento de datos.
+Evidencias: Las carpetas del repositorio contienen los archivos, scripts, diagramas, resultados y capturas que permiten revisar el desarrollo del proyecto.
+Se recomienda consultar las carpetas según el componente que se desee revisar: BI, Big Data, arquitectura, experimentos o demostraciones.
 
 
 
